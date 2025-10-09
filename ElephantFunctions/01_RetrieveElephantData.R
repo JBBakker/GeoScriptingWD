@@ -1,13 +1,10 @@
-install.packages('sf')
-library(sf)
-
-getElephantsData <- function(){
-  data_folder <- 'data/'
-  # Read elephant csv
-  elephantPoints_path <- paste0(data_folder, 'elephants_WelgevondenGameReserve_2018-2021.csv')
+retrieveElephantsData <- function(elephantPoints_path, elephantDescription_path){
+  # Read elephant csv 
+  
+  # elephantPoints_path <- paste0(data_path, 'elephants_WelgevondenGameReserve_2018-2021.csv')
   elephantPointsDF <- read.csv(elephantPoints_path)
   
-  elephantDescription_path <- paste0(data_folder, 'elephants_WelgevondenGameReserve.csv')
+  # elephantDescription_path <- paste0(data_path, 'elephants_WelgevondenGameReserve.csv')
   elephantDescriptionDF <- read.csv(elephantDescription_path)
   
   # Merge both elephant data.frames to include Names, Sex in main table
