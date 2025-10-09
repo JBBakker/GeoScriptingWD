@@ -1,6 +1,4 @@
-library(dplyr)
-
-RetrieveTempData <- function() {
+retrieveTemperatureData <- function(data_path = "data/weather/Biomonitoring Camp/") {
   #' Retrieve and Process Temperature Data
   #'
   #' Reads all CSV temperature files in the specified weather data folder,
@@ -41,7 +39,6 @@ RetrieveTempData <- function() {
   #' @export
 
   # Path to temperature data folder
-  data_path <- "data/weather/Biomonitoring Camp/"
   files <- list.files(path = data_path, pattern = "\\.csv$", full.names = TRUE)
   
   # Initialize combined dataframe
