@@ -2,6 +2,17 @@ library(terra)
 library (sf)
 
 createDistanceRaster <- function(in_vector, ext_vector, resolution = 100, output_path = NULL) {
+  # Creates a distance raster (dist to closest feat. in in_vector). 
+  # Both vectors are expected to be sf or SpatVector.
+  # Extend is determined by bounding box of ext_vector.
+  # Resolution is determined by resolution (in meters)
+  # https://www.rdocumentation.org/packages/terra/versions/0.2-9/topics/distance
+  
+  # Example usage:
+  #   in_vector <- st_read("data/GIS/WGR_Roads_OCT2019.shp")
+  #   ext_vector <- st_read("data/GIS/WGR_Boundary_New_Apr15.shp")
+  #   rast <- createDistanceRaster(in_vector, ext_vector, resolution=100,  output_path="data/interim/roads_dist_raster_00.tif")
+  
   # Ensure the input is a SpatVector
   if (!inherits(in_vector, "SpatVector")) {
     in_vector <- vect(in_vector)
@@ -28,8 +39,4 @@ createDistanceRaster <- function(in_vector, ext_vector, resolution = 100, output
   return(distance_raster)
 }
 
-in_vector <- st_read("data/GIS/Points_of_interest.shp")
-ext_vector <- st_read("data/GIS/WGR_Boundary_New_Apr15.shp")
-
-rast <- createDistanceRaster(in_vector, ext_vector, output_path="data/interim/points_of_interest_dist_raster_01.tif")
 
