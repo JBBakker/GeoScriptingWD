@@ -30,8 +30,22 @@ extractDistanceValues <- function(distance_raster, points, column_name="raster_v
   result <- cbind(points, extracted[, -1, drop = FALSE])
   result <- st_as_sf(result)
   
-  # Rename new column
-  names(result)[names(result) == "lyr.1"] <- column_name
+  # Rename column
+  # Find which column came from the raster
+  raster_names <- names(distance_raster)
+  extracted_names <- names(extracted)[-1]  # skip ID column
+  
+  # Some rasters have no names → terra assigns "lyr.1"
+  if (length(raster_names) == 0) {
+    raster_names <- extracted_names
+  }
+  
+  # Match the extracted name(s) in the result
+  for (old_name in extracted_names) {
+    if (old_name %in% names(result)) {
+      names(result)[names(result) == old_name] <- column_name
+    }
+  }
   
   return(result)
 }
