@@ -9,7 +9,7 @@ dataPreparationForModel <- function(elephantData, noElephantData) {
     # Setting seed for reproducibility 
     set.seed(42) # can alter this seed to any number 
     # Creating index for splitting the data; 80% training data and 20% testing data 
-    train_index <- createDataPartition(bothlandslides$Landslide, p = 0.8, list = FALSE) 
+    train_index <- createDataPartition(elephantData$Elephant, p = 0.8, list = FALSE) 
     # Separating the training data from the elephant data (80% of elephant data) 
     trainElephantData <- ElephantData [train_index, ] 
     # Separating the testing data from the elephant data (20% of elephant data) 
