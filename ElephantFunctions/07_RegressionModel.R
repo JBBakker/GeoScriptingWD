@@ -79,5 +79,7 @@ regressionModel <- function(trainElephantData) {
     # View model summary (coefficients, significance, etc.) 
     summary_final_model <- summary(final_model) 
 
-    return(list(final_formula, final_model, summary_final_model))
+    return(final_formula)
+    return(final_model)
+    return(summary_final_model)
  }

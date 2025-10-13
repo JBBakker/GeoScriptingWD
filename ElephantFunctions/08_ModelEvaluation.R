@@ -36,5 +36,6 @@ modelEvaluation <- function(final_model, testElephantData) {
     # Plot ROC curve 
     plot(roc_obj, col = "skyblue", lwd = 2, main = "Receiver Operating Characteristic (ROC) Curve") 
 
-    return(list(multicollinearity = multicollinearity, confusion_matrix = conf_matrix)) 
+    return(multicollinearity)
+    return(confusion_matrix) 
 }
