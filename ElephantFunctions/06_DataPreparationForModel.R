@@ -11,9 +11,9 @@ dataPreparationForModel <- function(elephantData, noElephantData) {
     # Creating index for splitting the data; 80% training data and 20% testing data 
     train_index <- createDataPartition(elephantData$Elephant, p = 0.8, list = FALSE) 
     # Separating the training data from the elephant data (80% of elephant data) 
-    trainElephantData <- ElephantData [train_index, ] 
+    trainElephantData <- elephantData [train_index, ] 
     # Separating the testing data from the elephant data (20% of elephant data) 
-    testElephantData <- ElephantData [-train_index, ] 
+    testElephantData <- elephantData [-train_index, ] 
 
     # Standardizing the numeric values within the model so that magnitude of coefficient in model can be compared to each other 
     # Calculate mean and standard deviation of every column of the training data 
