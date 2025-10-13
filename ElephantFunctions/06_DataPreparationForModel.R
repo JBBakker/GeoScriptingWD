@@ -1,5 +1,5 @@
 # Install required packages if not already installed
-packages <- c("dplyr")
+packages <- c("dplyr", "caret")
 for (pkg in packages) {
   if (!require(pkg, character.only = TRUE)) {
     message(paste("Installing missing package:", pkg))
@@ -18,8 +18,8 @@ dataPreparationForModel <- function(elephantData, noElephantData) {
     elephantData <- bind_rows(elephantData, noElephantData)
 
     # Splitting of training and testing data sets for model reaction (training data) and model accuracy (testing data) 
-    # Setting seed for reproducibility 
-    set.seed(42) # can alter this seed to any number 
+    # Setting seed for reproducibility; now it will always split the same way (can be set to any random number)
+    set.seed(42) 
     # Creating index for splitting the data; 80% training data and 20% testing data 
     train_index <- createDataPartition(elephantData$Elephant, p = 0.8, list = FALSE) 
     # Separating the training data from the elephant data (80% of elephant data) 

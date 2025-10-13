@@ -5,8 +5,8 @@ regressionModel <- function(trainElephantData) {
     # that most improves model fit (lowest p-value from a likelihood ratio test) 
     # is added — until no remaining variables meet the threshold for inclusion. 
 
-    # Create variable for variables that will be included in the model 
-    all_vars <- elephantData[, c("Slope", "Elevation")] # Alter this to columns that we have in elephant data 
+    # Create variable to select all the variables that will be included in the model except the Elephant presence column
+    all_vars <- setdiff(colnames(trainElephantData), "Elephant")
     # Create empty variable to store variables in the model 
     selected_vars <- c() 
     # Create variable to show variables that are not included in the model 
@@ -78,9 +78,6 @@ regressionModel <- function(trainElephantData) {
     final_model <- glm(final_formula, data = train_data, family = binomial) 
     # View model summary (coefficients, significance, etc.) 
     summary_final_model <- summary(final_model) 
-    # Extract just the coefficients table (useful for inspection or export) 
-    coef_final_model <- coef(summary(final_model)) 
 
-    return(list(final_formula = final_formula, final_model = final_model, 
-    summary = summary_final_model, coefficients = coef_final_model))
+    return(list(final_formula, final_model, summary_final_model))
  }

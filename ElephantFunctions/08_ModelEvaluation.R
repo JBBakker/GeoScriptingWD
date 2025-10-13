@@ -10,9 +10,9 @@ for (pkg in packages) {
   }
 }
 
-modelEvaluation <- function(final_model, trainElephantData, testElephantData) {
+modelEvaluation <- function(final_model, testElephantData) {
     # 1. Check for multicollinearity among predictors  
-    # Variance Inflation Factor (VIF) values > 5–10 indicate possible multicollinearity with car package 
+    # Variance Inflation Factor (VIF) values > 5–10 indicate possible multicollinearity issues 
     multicollinearity <- vif(final_model) 
 
     # 2. Generate predictions on the test dataset  
@@ -24,7 +24,7 @@ modelEvaluation <- function(final_model, trainElephantData, testElephantData) {
     testElephantData$pred <- ifelse(testElephantData$prob > 0.5, 1, 0) 
 
     # 3. Evaluate classification performance  
-    # Create a confusion matrix comparing predicted vs actual outcomes with caret package 
+    # Create a confusion matrix comparing predicted vs actual outcomes
     conf_matrix <- confusionMatrix(as.factor(testElephantData$pred), as.factor(testElephantData$Elephant)) 
 
     # 4. Compute and visualize ROC curve & AUC  
@@ -35,7 +35,6 @@ modelEvaluation <- function(final_model, trainElephantData, testElephantData) {
     cat("AUC value:", auc(roc_obj), "\n") 
     # Plot ROC curve 
     plot(roc_obj, col = "skyblue", lwd = 2, main = "Receiver Operating Characteristic (ROC) Curve") 
-    abline(a = 0, b = 1, lty = 2, col = "gray")  # reference diagonal line 
 
     return(list(multicollinearity = multicollinearity, confusion_matrix = conf_matrix)) 
 }
