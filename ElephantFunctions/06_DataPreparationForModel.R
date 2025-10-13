@@ -46,4 +46,5 @@ dataPreparationForModel <- function(elephantData, noElephantData) {
 
     return(trainElephantData)
     return(testElephantData)
+    # Ik ben cool
 }
