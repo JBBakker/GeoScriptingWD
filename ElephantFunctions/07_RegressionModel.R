@@ -35,15 +35,15 @@ regressionModel <- function(trainElephantData) {
         formula_with_candidate <- as.formula(paste("Elephant ~", paste(c(selected_vars, var), collapse = " + "))) 
         if (length(selected_vars) == 0) { 
         # Case 1: No variables are selected yet -> just fit a simple univariate model: Elephant ~ var 
-        single_model <- glm(formula_with_candidate, data = train_data, family = binomial) 
+        single_model <- glm(formula_with_candidate, data = trainElephantData, family = binomial) 
         return(summary(single_model)$coefficients[2, "Pr(>|z|)"]) 
         } else { 
         # Case 2: Some variables already selected -> fit two models: 
         #   (a) Current model: with currently selected variables 
         #   (b) Model with candidate: same + one additional candidate variable 
         formula_current <- as.formula(paste("Elephant ~", paste(selected_vars, collapse = " + "))) 
-        model_current <- glm(formula_current, data = train_data, family = binomial) 
-        model_with_candidate    <- glm(formula_with_candidate),    data = train_data, family = binomial) 
+        model_current <- glm(formula_current, data = trainElephantData, family = binomial) 
+        model_with_candidate <- glm(formula_with_candidate, data = trainElephantData, family = binomial) 
         # Likelihood ratio test (Chi-square) comparing reduced vs. full model 
         comparison_test <- anova(model_current, model_with_candidate, test = "Chisq") 
         # Return p-value of the additional variable (row 2 of test output) 
@@ -58,9 +58,9 @@ regressionModel <- function(trainElephantData) {
     # 3. Decide whether to add the variable to the model 
     if (min_p < threshold) { 
         # Add the selected variable to the model 
-        selected_vars   <- c(selected_vars, best_ candidate) 
-        remaining_vars  <- setdiff(remaining_vars, best_ candidate) 
-        cat("  --> Added:", best_ candidate, "with p =", round(min_p, 4), "\n\n") 
+        selected_vars   <- c(selected_vars, best_candidate) 
+        remaining_vars  <- setdiff(remaining_vars, best_candidate) 
+        cat("  --> Added:", best_candidate, "with p =", round(min_p, 4), "\n\n") 
         step <- step + 1  # Increment step counter 
     } else { 
         # Stop when no variable meets the significance threshold 
