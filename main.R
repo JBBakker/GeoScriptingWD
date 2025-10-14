@@ -12,6 +12,8 @@ source("ElephantFunctions/02_CombineElephantTempData.R")
 source("ElephantFunctions/03_CreateHeatmap.R")
 source("ElephantFunctions/04_CreateDistanceRaster.R")
 source("ElephantFunctions/05_GetValueFromRaster.R")
+source("ElephantFunctions/05_MakeRandomDataFrame.R")
+source("ElephantFunctions/04_TakesRandomLoc.R")
 
 
 # Define paths
@@ -54,7 +56,7 @@ elephant_data <- extractDistanceValues(elevation_rast, elephant_data, column_nam
 # Select variables within dataframe needed for the model
 elephant_data <- subset(elephant_data, select = c(Avg_Heat_Index, dist_roads, dist_settlements, elevation, Hour_sin, Hour_cos))
 
-# Run model
+random_data_frame <- make_random_data_frame(100, ext_vector_path)
 
 
 
