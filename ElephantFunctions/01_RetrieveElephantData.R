@@ -8,7 +8,14 @@ retrieveElephantsData <- function(elephantPoints_path, elephantDescription_path)
   elephantDescriptionDF <- read.csv(elephantDescription_path)
   
   elephantPointsDF$TimeStamp <- as.POSIXct(elephantPointsDF$TimeStamp..UTC., format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
-  elephantPointsDF$Hour <- format(elephantPointsDF$TimeStamp, "%H")
+  
+  # Extract hour from timestamp
+  elephantPointsDF$Hour <- hour(elephantPointsDF$TimeStamp)
+  
+  # Cyclical encoding
+  elephantPointsDF$Hour_sin <- sin(2 * pi * elephantPointsDF$Hour / 24)
+  elephantPointsDF$Hour_cos <- cos(2 * pi * elephantPointsDF$Hour / 24)
+  
   
   # Merge both elephant data.frames to include Names, Sex in main table
   elephantPointsMerged <- merge(elephantPointsDF, elephantDescriptionDF, by = "Tag")

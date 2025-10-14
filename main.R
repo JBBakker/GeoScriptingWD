@@ -3,6 +3,7 @@ library(dplyr)
 library(spatialEco)
 library(terra)
 library(epitools)
+library(lubridate)
 
 source("ElephantFunctions/00_RetrieveSettlementData.R")
 source("ElephantFunctions/00_RetrieveTemperatureData.R")
