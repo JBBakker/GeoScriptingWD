@@ -21,7 +21,7 @@ modelEvaluation <- function(final_model, testElephantData) {
     # Convert probabilities into binary predictions: 
     #   - If predicted probability > 0.5 → predict presence (1) 
     #   - Else → predict absence (0) 
-    testElephantData$pred <- ifelse(testElephantData$prob > 0.5, 1, 0) 
+    testElephantData$pred <- ifelse(testElephantData$prob > 0.3, 1, 0) 
 
     # 3. Evaluate classification performance  
     # Create a confusion matrix comparing predicted vs actual outcomes
@@ -36,6 +36,5 @@ modelEvaluation <- function(final_model, testElephantData) {
     # Plot ROC curve 
     plot(roc_obj, col = "skyblue", lwd = 2, main = "Receiver Operating Characteristic (ROC) Curve") 
 
-    return(multicollinearity)
-    return(confusion_matrix) 
+    return(list(multi_lin = multicollinearity, conf_matrix = conf_matrix))
 }

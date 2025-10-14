@@ -47,12 +47,3 @@ create_elephant_raster <- function(model, covariate_df, temp = NULL, time = NULL
   return(prob_raster)
 }
 
-# Use in main.R
-elephant_raster <- create_elephant_raster_df(
-  model = final_model,
-  covariate_df = covariate_df,   # dataframe with x, y, and covariate columns (excluding sliders)
-  temp = input$temp,
-  time = input$time,
-  res = input$res,
-  output_path = "elephant_heatmap_dashboard.tif"
-)

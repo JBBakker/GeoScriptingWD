@@ -44,6 +44,5 @@ dataPreparationForModel <- function(elephantData, noElephantData) {
     # Standardize test data using training means and standard deviations, this is done with the training data’s means and standard deviations, because the testing data is treated as is doesn’t exist yet
     testElephantData[, numeric_names] <- as.data.frame(scale(testElephantData[, numeric_names], center = train_means, scale = train_sds))
 
-    return(trainElephantData)
-    return(testElephantData)
+    return(list(trainingData = trainElephantData, testData=testElephantData))
 }

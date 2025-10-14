@@ -30,6 +30,12 @@ regressionModel <- function(trainElephantData) {
     #     variable) to the reduced model (model consisting of variables that are 
     #     currently selected) using a likelihood ratio test (Chi-square test). 
     #   - The p-value is recorded for that variable’s contribution. 
+    # If no variables are left, stop
+    if (length(remaining_vars) == 0) {
+      cat("  --> No remaining variables to add. Stopping.\n\n")
+      break
+    }
+      
     p_values <- sapply(remaining_vars, function(var) { 
         # Build formulas dynamically, e.g. "Elephant ~ var1 + var2" 
         formula_with_candidate <- as.formula(paste("Elephant ~", paste(c(selected_vars, var), collapse = " + "))) 
@@ -75,11 +81,9 @@ regressionModel <- function(trainElephantData) {
 
     # Fit the final logistic regression model on the training data 
     # 'family = binomial' specifies logistic regression (for binary outcomes) 
-    final_model <- glm(final_formula, data = train_data, family = binomial) 
+    final_model <- glm(final_formula, data = trainElephantData, family = binomial) 
     # View model summary (coefficients, significance, etc.) 
     summary_final_model <- summary(final_model) 
 
-    return(final_formula)
-    return(final_model)
-    return(summary_final_model)
- }
+    return(list(formula = final_formula, model = final_model, summary = summary_final_model))
+}
