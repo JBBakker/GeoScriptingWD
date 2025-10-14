@@ -30,12 +30,15 @@ ext_vector_path <- "data/GIS/WGR_Boundary_New_Apr15.shp"
 
 # Get and preprocess all data
 elephant_point_data <- retrieveElephantsData(elephant_points_path, elephant_attributes_path)
-temperature_data <- retrieveTemperatureData(temperature_data_folder)
+
+temperature_data_list <- retrieveTemperatureData(temperature_data_folder)
+temperature_data <- temperature_data_list$heat_index_data
+daily_temp_data <- temperature_data_list$daily_data
+
 settlement_data <- retrieveSettlementData(accommodation_path, lodges_path)
 roads_data <- st_read(roads_path)
 elevation_rast <- rast(elevation_path)
 extent_vector <- st_read(ext_vector_path)
-
 
 # Combine elephant and temperature data
 elephant_data <- combineElephantTempData(elephant_point_data, temperature_data)
