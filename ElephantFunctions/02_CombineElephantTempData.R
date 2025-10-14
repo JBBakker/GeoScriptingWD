@@ -6,7 +6,6 @@ combineElephantTempData <- function(elephantData, tempData) {
   # Create date column in tempData
   tempData$Date <- as.Date(tempData$Date)
   
-  
   elephantData <- elephantData %>%
     left_join(tempData, by="Date")
   
