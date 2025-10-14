@@ -10,7 +10,7 @@ for (pkg in packages) {
   }
 }   
 
-create_elephant_raster <- function(model, covariate_df, temp = NULL, time = NULL, res = NULL, output_path = "elephant_heatmap.tif") {
+create_elephant_raster <- function(model, covariate_df, temp = NULL, time = NULL, res = NULL, output_path) {
   
   # 1. Get the predictor names used in the model (exclude intercept)
   # Stores the names of the variables used in the model, excluding the intercept
@@ -54,5 +54,5 @@ elephant_raster <- create_elephant_raster_df(
   temp = input$temp,
   time = input$time,
   res = input$res,
-  output_path = "elephant_heatmap.tif"
+  output_path = "elephant_heatmap_dashboard.tif"
 )
