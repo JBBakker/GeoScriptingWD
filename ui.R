@@ -5,15 +5,25 @@ ui <- fluidPage(
   
   sidebarLayout(
     sidebarPanel(
-      numericInput("num", "Enter a number:", value = 10),
-      sliderInput(inputId = 'test123', label = "Test slider", min = 1, max = 50, value = 30),
-      selectInput("func", "Choose a function:", choices = c("Func1", "Func2")),
+    
+      selectInput("Maps", "Choose what you want to see", choices = c('Elephant map', '(placeholder)')),
+      sliderInput(inputId = 'resolution', label = "Resolution (rec:1000)", min = 1, max = 1000, value = 1000),
       actionButton("run", "Run")
+      sliderInput(inputId = "temp", label = "enter temperature in C:", min = 10, max = 30, value = 10),
     ),
     
+
+  conditionalPanel(condition = "input.Maps == '(placeholder)'",
+        sliderInput(inputId = "temp",
+                    label = "Enter temperature in °C:",
+                    min = 10, max = 30, value = 10)
+      )
+    ),
+
+
     mainPanel(
       plotOutput("kde_plot"),
-      verbatimTextOutput("result")
+      # verbatimTextOutput("result")
     )
   )
 )

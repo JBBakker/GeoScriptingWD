@@ -6,26 +6,25 @@ server <- function(input, output) {
     # -------------------------------
     # KDE Plot Section
     # -------------------------------
-    # Replace these with your actual functions and data
     df <- retrieveElephantsData(elephantsPointsCsv, elephantsDescriptionCsv)
-    kde <- createHeatMap(df)
     
     output$kde_plot <- renderPlot({
-      plot(kde)
-    })
+      plot(kde, main = paste("Resolution:", input$resolution))
+      # title("res")
+      })
     
     # -------------------------------
     # Function Output Section
     # -------------------------------
-    result <- NULL
-    if (input$func == "Func1") {
-      result <- my_function1(input$num)
-    } else {
-      result <- my_function2(input$num)
-    }
+    # result <- NULL
+    # if (input$func == "Func1") {
+    #   result <- my_function1(input$num)
+    # } else {
+    #   result <- my_function2(input$num)
+    # }
     
-    output$result <- renderPrint({
-      result
+    # output$result <- renderPrint({
+    #   result
+    # })
     })
-  })
-}
+  }
