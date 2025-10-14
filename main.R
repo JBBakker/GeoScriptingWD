@@ -3,6 +3,7 @@ library(dplyr)
 library(spatialEco)
 library(terra)
 library(epitools)
+library(lubridate)
 
 source("ElephantFunctions/00_RetrieveSettlementData.R")
 source("ElephantFunctions/00_RetrieveTemperatureData.R")
@@ -51,7 +52,7 @@ elephant_data <- extractDistanceValues(distance_to_settlements_rast, elephant_da
 elephant_data <- extractDistanceValues(elevation_rast, elephant_data, column_name = "elevation")
 
 # Select variables within dataframe needed for the model
-elephant_data <- subset(elephant_data, select = c(Avg_Heat_Index, dist_roads, dist_settlements, elevation, Hour))
+elephant_data <- subset(elephant_data, select = c(Avg_Heat_Index, dist_roads, dist_settlements, elevation, Hour_sin, Hour_cos))
 
 # Run model
 
