@@ -9,7 +9,6 @@ for (pkg in packages) {
     message(paste("Package already installed:", pkg))
   }
 }   
-
 applyModelToNewData <- function(model, covariate_files, train_means, train_sds, output_path) {
   # 1. Load raster layers (covariates); loads multiple rasterfiles into a single raster stack. Each raster represents one predictor variable.
   covariate_stack <- rast(covariate_files)
