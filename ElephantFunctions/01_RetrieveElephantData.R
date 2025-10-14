@@ -13,8 +13,7 @@ retrieveElephantsData <- function(elephantPoints_path, elephantDescription_path)
   elephantPointsDF$Hour <- hour(elephantPointsDF$TimeStamp)
   
   # Cyclical encoding
-  elephantPointsDF$Hour_sin <- sin(2 * pi * elephantPointsDF$Hour / 24)
-  elephantPointsDF$Hour_cos <- cos(2 * pi * elephantPointsDF$Hour / 24)
+  elephantPointsDF <- createCyclicalTime(elephantPointsDF, "TimeStamp")
   
   
   # Merge both elephant data.frames to include Names, Sex in main table
