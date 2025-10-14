@@ -7,6 +7,7 @@ library(lubridate)
 
 source("ElephantFunctions/00_RetrieveSettlementData.R")
 source("ElephantFunctions/00_RetrieveTemperatureData.R")
+source("ElephantFunctions/01_CreateCyclicalTime.R")
 source("ElephantFunctions/01_RetrieveElephantData.R")
 source("ElephantFunctions/02_CombineElephantTempData.R")
 source("ElephantFunctions/03_CreateHeatmap.R")
