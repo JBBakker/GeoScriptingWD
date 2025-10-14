@@ -36,12 +36,18 @@ roads_data <- st_read(roads_path)
 elevation_rast <- rast(elevation_path)
 extent_vector <- st_read(ext_vector_path)
 
+
 # Combine elephant and temperature data
 elephant_data <- combineElephantTempData(elephant_point_data, temperature_data)
 
 # Remove rows without geom
 elephant_data <- elephant_data[!is.na(elephant_data$geometry), ]
 elephant_data <- elephant_data[!is.na(elephant_data$Avg_Heat_Index), ]
+
+# Get random points (points in park extent with a random timestamp)
+timestamp_start = min(elephant_data$TimeStamp..UTC.)
+timestamp_end = max(elephant_data$TimeStamp..UTC.)
+random_data_frame <- make_random_data_frame(100, ext_vector_path, timestamp_start, timestamp_end)
 
 # Add distance to roads column 
 distance_to_roads_rast <- createDistanceRaster(roads_data, extent_vector)
@@ -57,7 +63,6 @@ elephant_data <- extractDistanceValues(elevation_rast, elephant_data, column_nam
 # Select variables within dataframe needed for the model
 elephant_data <- subset(elephant_data, select = c(Avg_Heat_Index, dist_roads, dist_settlements, elevation, Hour_sin, Hour_cos))
 
-random_data_frame <- make_random_data_frame(100, ext_vector_path)
 
 
 
