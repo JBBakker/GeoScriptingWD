@@ -11,7 +11,7 @@ ui <- fluidPage(
     sidebarPanel(
       
       selectInput("Maps", "Choose what you want to see", choices = c('Elephant map', 'Location Predictor')),
-      sliderInput(inputId = 'resolution', label = "Resolution (rec:1000)", min = 1, max = 1000, value = 1000),
+      sliderInput(inputId = 'resolution', label = "Resolution (rec:1000)", min = 100, max = 1000, value = 1000),
       
       conditionalPanel(condition = "input.Maps == 'Location Predictor'",
         sliderInput(inputId = "temp", label = "enter temperature in C:", min = 10, max = 30, value = 10),
