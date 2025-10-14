@@ -1,0 +1,41 @@
+# Install and load required packages
+packages <- c("dplyr", "terra")
+for (pkg in packages) {
+  if (!require(pkg, character.only = TRUE)) {
+    message(paste("Installing missing package:", pkg))
+    install.packages(pkg, dependencies = TRUE)
+    library(pkg, character.only = TRUE)
+  } else {
+    message(paste("Package already installed:", pkg))
+  }
+}   
+
+applyModelToNewData <- function(model, covariate_files, train_means, train_sds, output_path) {
+  # 1. Load raster layers (covariates); loads multiple rasterfiles into a single raster stack. Each raster represents one predictor variable.
+  covariate_stack <- rast(covariate_files)
+  
+  # Ensure layer names match the model variable names
+  names(covariate_stack) <- names(train_means)
+  
+  # 2. Convert data in rasters to data frame to be able to use the data for prediction
+  covariate_df <- as.data.frame(covariate_stack, na.rm = FALSE)
+  
+  # 3. Apply same standardization as training data
+  covariate_scaled <- sweep(covariate_df, 2, train_means, FUN = "-")
+  covariate_scaled <- sweep(covariate_scaled, 2, train_sds, FUN = "/")
+  
+  # 4. Use the logistic regression model to predict the probability of elephant presence for each pixel in new raster data
+  probs <- predict(model, newdata = covariate_scaled, type = "response")
+  
+  # 5. Convert probabilities back into raster
+  # Takes the first layer of your covariate stack (just to copy its geometry: resolution, extent, CRS).
+  prob_raster <- covariate_stack[[1]]
+  # Replaces the pixel values in the raster with the predicted probabilities (probs).
+  values(prob_raster) <- probs
+  
+  # 6. Export probability raster
+  writeRaster(prob_raster, filename = output_path, overwrite = TRUE)
+  cat("Probability raster saved to:", output_path, "\n")
+  
+  return(prob_raster)
+}
