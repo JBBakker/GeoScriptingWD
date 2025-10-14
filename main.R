@@ -4,12 +4,13 @@ library(spatialEco)
 library(terra)
 library(epitools)
 library(lubridate)
+library(data.table)
 
 source("ElephantFunctions/00_RetrieveSettlementData.R")
 source("ElephantFunctions/00_RetrieveTemperatureData.R")
 source("ElephantFunctions/01_CreateCyclicalTime.R")
 source("ElephantFunctions/01_RetrieveElephantData.R")
-source("ElephantFunctions/02_CombineElephantTempData.R")
+source("ElephantFunctions/02_addTemperatureData.R")
 source("ElephantFunctions/03_CreateHeatmap.R")
 source("ElephantFunctions/04_CreateDistanceRaster.R")
 source("ElephantFunctions/05_GetValueFromRaster.R")
@@ -41,11 +42,11 @@ elevation_rast <- rast(elevation_path)
 extent_vector <- st_read(ext_vector_path)
 
 # Combine elephant and temperature data
-elephant_data <- combineElephantTempData(elephant_point_data, temperature_data)
+elephant_data <- addTemperatureData(elephant_point_data, "TimeStamp", temperature_data, 30)
 
 # Remove rows without geom
 elephant_data <- elephant_data[!is.na(elephant_data$geometry), ]
-elephant_data <- elephant_data[!is.na(elephant_data$Avg_Heat_Index), ]
+elephant_data <- elephant_data[!is.na(elephant_data$Heat_Index), ]
 
 # Get random points (points in park extent with a random timestamp)
 timestamp_start = min(elephant_data$TimeStamp..UTC.)
@@ -64,7 +65,7 @@ elephant_data <- extractDistanceValues(distance_to_settlements_rast, elephant_da
 elephant_data <- extractDistanceValues(elevation_rast, elephant_data, column_name = "elevation")
 
 # Select variables within dataframe needed for the model
-elephant_data <- subset(elephant_data, select = c(Avg_Heat_Index, dist_roads, dist_settlements, elevation, Hour_sin, Hour_cos))
+elephant_data <- subset(elephant_data, select = c(Heat_Index, dist_roads, dist_settlements, elevation, Hour_sin, Hour_cos))
 
 
 
