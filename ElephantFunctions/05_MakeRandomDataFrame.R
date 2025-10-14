@@ -8,15 +8,18 @@ make_random_data_frame <- function(size, path_shapefile, timestamp_start, timest
   df <- data.frame(X = numeric(size), Y = numeric(size))
   
   # Fill coordinates using random points from shapefile
-  for (i in 1:size) {
-    coords <- takes_random_point(path_shapefile)
-    df[i, "X"] <- coords[1, "X"]
-    df[i, "Y"] <- coords[1, "Y"]
-  }
+  shp <- st_read(path_shapefile, quiet = TRUE)
+  point <- st_sample(shp, size = size, type="random", quiet = TRUE)
+  coords <- st_coordinates(point, quiet = TRUE)
+  
+  df <- data.frame(X = coords[, "X"], Y = coords[, "Y"])
   
   # Add random timestamps
   random_seconds <- runif(size, 0, as.numeric(difftime(timestamp_end, timestamp_start, units = "secs")))
-  df$timestamp <- timestamp_start + random_seconds
+  df$TimeStamp <- timestamp_start + random_seconds
+  
+  # Add cyclical time columns to dataframe
+  df <- createCyclicalTime(df, "TimeStamp")
   
   # Read shapefile quietly
   shp <- st_read(path_shapefile, quiet = TRUE)
