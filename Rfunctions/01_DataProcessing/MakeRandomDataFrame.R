@@ -1,5 +1,5 @@
 
-make_random_data_frame <- function(size, path_shapefile, timestamp_start, timestamp_end) {
+makeRandomDataFrame <- function(size, path_shapefile, timestamp_start, timestamp_end) {
   # Description:
   #   Generate random point locations sampled within a provided polygon shapefile.
   #
@@ -19,7 +19,7 @@ make_random_data_frame <- function(size, path_shapefile, timestamp_start, timest
   #  shp_path <- "data/park_boundary.shp"
   #  ts_start <- "2020-01-01 00:00:00"
   #  ts_end   <- "2020-01-07 23:59:59"
-  #  points_sf <- make_random_data_frame(size, shp_path, ts_start, ts_end)
+  #  points_sf <- makeRandomDataFrame(size, shp_path, ts_start, ts_end)
 
   # Convert timestamps to POSIXct if they aren't already
   timestamp_start <- as.POSIXct(timestamp_start, tz = "UTC")

@@ -31,7 +31,7 @@ daily_temp_data <- temperature_data_list$daily_data
 # Random points' Timestamp is a random time between the earliest and latest date in elephant point dataframe
 timestamp_start = min(elephant_data$TimeStamp..UTC.)
 timestamp_end = max(elephant_data$TimeStamp..UTC.)
-random_data_frame <- make_random_data_frame(random_points_count, ext_vector_path, timestamp_start, timestamp_end)
+random_data_frame <- makeRandomDataFrame(random_points_count, ext_vector_path, timestamp_start, timestamp_end)
 
 # --- Add values from covariance rasters to both elephants data and random points data ---
 addVariablesToData <- function(df){

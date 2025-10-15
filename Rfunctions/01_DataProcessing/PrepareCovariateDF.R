@@ -1,4 +1,4 @@
-prepare_covariate_df <- function(rasters, res, target_crs = "EPSG:32735") {
+prepareCovariateDf <- function(rasters, res, target_crs = "EPSG:32735") {
   # Combines rasters in 'rasters' into one dataframe. Needed for running model.
   # Example usage:
   # r1 <- rast("roads_distance.tif")
@@ -6,7 +6,7 @@ prepare_covariate_df <- function(rasters, res, target_crs = "EPSG:32735") {
   # r3 <- rast("elevation.tif")
   
   # rasters_list <- list(,dist_roads = r1, dist_settlements = r2, elevation = r3)
-  # covariate_df <- prepare_covariate_df(rasters_list, res = 1000)
+  # covariate_df <- prepareCovariateDf(rasters_list, res = 1000)
   
   # Check input validity
   if (!is.list(rasters) || is.null(names(rasters))) {
