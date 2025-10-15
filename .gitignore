@@ -3,3 +3,5 @@ data/
 *.Rproj
 .Rhistory
 software
+
+models/*.rds

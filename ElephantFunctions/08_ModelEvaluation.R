@@ -1,15 +1,3 @@
-# Intall required packages if not already installed
-packages <- c("car", "caret", "pROC")
-for (pkg in packages) {
-  if (!require(pkg, character.only = TRUE)) {
-    message(paste("Installing missing package:", pkg))
-    install.packages(pkg, dependencies = TRUE)
-    library(pkg, character.only = TRUE)
-  } else {
-    message(paste("Package already installed:", pkg))
-  }
-}
-
 modelEvaluation <- function(final_model, testElephantData) {
     # 1. Check for multicollinearity among predictors  
     # Variance Inflation Factor (VIF) values > 5–10 indicate possible multicollinearity issues 

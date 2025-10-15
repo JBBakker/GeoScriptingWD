@@ -18,8 +18,8 @@ create_elephant_raster <- function(model, covariate_df, temp = NULL, time = NULL
   raster_df$Time <- time
   raster_df <- createCyclicalTime(raster_df, "Time")
   # Remove time column after adding cyclical time
-  raster_df <- raster_df %>% select(-Time)
-
+  raster_df <- subset(raster_df, select = -c(Time))
+  
   # 5. Predict probabilities for each raster cell
   # Compute probability for each raster cell based on the regression model and values in the raster
   raster_df$prob <- predict(model, newdata = raster_df, type = "response")

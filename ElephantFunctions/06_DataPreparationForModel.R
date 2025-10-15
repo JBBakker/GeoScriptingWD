@@ -1,15 +1,3 @@
-# Install required packages if not already installed
-packages <- c("dplyr", "caret")
-for (pkg in packages) {
-  if (!require(pkg, character.only = TRUE)) {
-    message(paste("Installing missing package:", pkg))
-    install.packages(pkg, dependencies = TRUE)
-    library(pkg, character.only = TRUE)
-  } else {
-    message(paste("Package already installed:", pkg))
-  }
-}   
-
 dataPreparationForModel <- function(elephantData, noElephantData) {
     # Add extra column to both datasets indicating whether the location is an elephant or non-elephant location (1 = elephant present, 0 = no elephant present) to both data sets 
     elephantData$Elephant <- 1 
