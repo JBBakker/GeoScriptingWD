@@ -1,20 +1,34 @@
-library(shiny)
-library(raster)
-
 server <- function(input, output) {
   kde_reactive <- reactiveVal(NULL)
-
+  timetemp_elephant_loc <- reactiveVal(NULL)
   observeEvent(input$run, {
     # -------------------------------
     # Elephant map
     # -------------------------------
     df <- retrieveElephantsData(elephant_points_path, elephant_attributes_path)
     kde <- createHeatMap(df, input$resolution)
-    kde_reactive(kde)  # Save kde to reactiveVal
 
-    output$kde_plot <- renderPlot({
-      plot(kde_reactive(), main = paste("Resolution:", input$resolution))
-    })
+    timetemp_elephant_loc <- create_elephant_raster(
+      model = final_model,
+      covariate_df = covariate_df,   # dataframe with x, y, and covariate columns (excluding sliders)
+      temp = input$temp,
+      time = input$time,
+      output_path = "elephant_heatmap_dashboard.tif"
+      )
+
+    kde_reactive(kde)  # Save kde to reactiveVal
+    timetemp_elephant_loc(timetemp_elephant_loc)  # Save timetemp_elephant_loc to reactiveVal
+
+    if (input$Maps == "location predictor") {
+      output$kde_plot <- renderPlot({
+      plot(timetemp_elephant_loc(), main = paste("Resolution:", input$resolution))
+      })
+    }
+    if (input$Maps == "Elephant map") {
+      output$kde_plot <- renderPlot({
+        plot(kde_reactive(), main = paste("Resolution:", input$resolution))
+      })
+    }
   })
   output$exp <- downloadHandler(
     filename = function() {
