@@ -1,5 +1,5 @@
 # Define package names
-packages <- c("sf", "dplyr", "spatialEco", "terra", "epitools", "lubridate")
+packages <- c("sf", "dplyr", "spatialEco", "terra", "epitools", "lubridate", "shiny", "leaflet", "shinyTime")
 
 # Install packages that are not yet installed
 installed_packages <- packages %in% rownames(installed.packages())
@@ -10,19 +10,8 @@ if (any(installed_packages == FALSE)) {
 # Load packages
 invisible(lapply(packages, library, character.only = TRUE))
 
-source("ElephantFunctions/00_RetrieveSettlementData.R")
-source("ElephantFunctions/00_RetrieveTemperatureData.R")
-source("ElephantFunctions/01_CreateCyclicalTime.R")
-source("ElephantFunctions/01_RetrieveElephantData.R")
-source("ElephantFunctions/02_addTemperatureData.R")
-source("ElephantFunctions/03_CreateHeatmap.R")
-source("ElephantFunctions/04_CreateDistanceRaster.R")
-source("ElephantFunctions/05_GetValueFromRaster.R")
-source("ElephantFunctions/05_MakeRandomDataFrame.R")
-source("ElephantFunctions/06_DataPreparationForModel.R")
-source("ElephantFunctions/07_RegressionModel.R")
-source("ElephantFunctions/08_ModelEvaluation.R")
-source("ElephantFunctions/09_CreateRasterForDashboard.R")
+# Load all functions from ElephantFunctions
+invisible(lapply(list.files("ElephantFunctions", pattern = "\\.R$", full.names = TRUE), source))
 
 # Define paths
 temperature_data_folder = "data/weather/Main Gate/"
@@ -73,7 +62,6 @@ addVariablesToData <- function(df){
   return(df)
 }
 
-# Assign back to the original names
 elephant_data <- addVariablesToData(elephant_data)
 random_data_frame <- addVariablesToData(random_data_frame)
 
@@ -85,6 +73,12 @@ trainElephantData <- trainElephantData %>%
   select(-X, -Y) 
 trainElephantData <- na.omit(trainElephantData)
 
+# Prepare combined covariate-rasters for model usage
+rasters_list <- list(
+  dist_roads = distance_to_roads_rast,
+  dist_settlements = distance_to_settlements_rast,
+  elevation = elevation_rast)
+covariate_df <- prepare_covariate_df(rasters_list, 1000)
 
 # Create regression model
 regression_model <- regressionModel(trainElephantData)
@@ -107,16 +101,9 @@ combined <- bind_rows(elephant_data, random_data_frame)
 # Create raster for dashboard
 raster_dashboard <- create_elephant_raster(
   model = final_model,
-  covariate_df = combined,   # dataframe with x, y, and covariate columns (excluding sliders)
-  temp = input$temp,
-  time = input$time,
-  res = input$res,
+  covariate_df = covariate_df,   # dataframe with x, y, and covariate columns (excluding sliders)
+  temp = 20,
+  time = strptime("10:00", "%H:%M"),
+  res = 1000,
   output_path = "elephant_heatmap_dashboard.tif"
 )
-
-
-# Some testing
-# 1. Check class balance
-table(trainElephantData$Elephant)
-table(testElephantData$Elephant)
-table(combined$Elephant)
