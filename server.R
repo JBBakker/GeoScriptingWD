@@ -1,5 +1,4 @@
 server <- function(input, output) {
-  kde_reactive <- reactiveVal(NULL)
   timetemp_elephant_loc <- reactiveVal(NULL)
   
   # Event: User clicked run button
@@ -7,6 +6,7 @@ server <- function(input, output) {
     
     # Using the model
     if (input$Maps == "Location Predictor") {
+      timetemp_reactive <- reactiveVal(NULL)
       timetemp_elephant_loc <- create_elephant_raster(
         model = final_model,
         covariate_df = covariate_df,   # dataframe with x, y, and covariate columns (excluding sliders)
@@ -15,19 +15,21 @@ server <- function(input, output) {
         output_path = "elephant_heatmap_dashboard.tif"
         )
   
-      timetemp_elephant_loc(timetemp_elephant_loc)  # Save timetemp_elephant_loc to reactiveVal
+      timetemp_reactive(timetemp_elephant_loc)  # Save timetemp_elephant_loc to reactiveVal
+      
       output$kde_plot <- renderPlot({
-      plot(timetemp_elephant_loc(), main = paste("Resolution:", input$resolution))
+        plot(timetemp_reactive(), main = paste("Resolution:", input$resolution))
       })
     }
     
     # Elephant map
     if (input$Maps == "Elephant map") {
+      kde_reactive <- reactiveVal(NULL)
       df <- retrieveElephantsData(elephant_points_path, elephant_attributes_path)
       kde <- createHeatMap(df, input$resolution)
+      kde_reactive(kde)  # Save kde to reactiveVal
       output$kde_plot <- renderPlot({
         plot(kde_reactive(), main = paste("Resolution:", input$resolution))
-      kde_reactive(kde)  # Save kde to reactiveVal
       })
     }
   })

@@ -20,7 +20,7 @@ rasters_list <- list(
   dist_roads = distance_to_roads_rast,
   dist_settlements = distance_to_settlements_rast,
   elevation = elevation_rast)
-covariate_df <- prepare_covariate_df(rasters_list, 1000)
+covariate_df <- prepare_covariate_df(rasters_list, 100)
 
 # Create raster for dashboard
   result_raster <- create_elephant_raster(
