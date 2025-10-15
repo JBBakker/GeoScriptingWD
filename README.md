@@ -56,7 +56,7 @@ Output: Pre-trained model saved as `final_model.rds` and used in the dashboard f
 * Trains the model based on the data given in config.R, and saves the final model (`models/final_model.rds`).
 
 **ElephantFunctions:**
-* Contains all the functions to process the data, train the model, and run the model from the dashboard.
+* Folder that contains all the functions to process the data, train the model, and run the model from the dashboard.
 * Subdirectories:
     - 00_RetrieveData
     - 01_DataProcessing
