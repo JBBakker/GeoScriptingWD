@@ -1,5 +1,5 @@
 # Define package names
-packages <- c("sf", "dplyr", "spatialEco", "terra", "epitools", "lubridate", "shiny", "leaflet", "shinyTime","car", "caret", "pROC")
+packages <- c("sf", "dplyr", "spatialEco", "terra", "epitools", "lubridate", "shiny", "leaflet", "shinyTime","car", "caret", "pROC", "bslib")
 
 # Install packages that are not yet installed
 installed_packages <- packages %in% rownames(installed.packages())
@@ -11,7 +11,11 @@ if (any(installed_packages == FALSE)) {
 invisible(lapply(packages, library, character.only = TRUE))
 
 # Load all functions from ElephantFunctions
-invisible(lapply(list.files("ElephantFunctions", pattern = "\\.R$", full.names = TRUE), source))
+invisible(lapply(list.files("Rfunctions/00_RetrieveData", pattern = "\\.R$", full.names = TRUE), source))
+invisible(lapply(list.files("Rfunctions/01_DataProcessing", pattern = "\\.R$", full.names = TRUE), source))
+invisible(lapply(list.files("Rfunctions/02_ModelTraining", pattern = "\\.R$", full.names = TRUE), source))
+invisible(lapply(list.files("Rfunctions/03_ModelUsage", pattern = "\\.R$", full.names = TRUE), source))
+invisible(lapply(list.files("Rfunctions/04_Helpers", pattern = "\\.R$", full.names = TRUE), source))
 
 # Define paths
 temperature_data_folder = "data/weather/Main Gate/"

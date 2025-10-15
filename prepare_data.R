@@ -26,4 +26,4 @@ rasters_list <- list(
   tri = tri_rast,
   slope = slope_rast
 )
-covariate_df <- prepare_covariate_df(rasters_list, 100)
+covariate_df <- prepareCovariateDf(rasters_list, 100)

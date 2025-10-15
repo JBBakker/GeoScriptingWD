@@ -8,7 +8,7 @@ server <- function(input, output) {
     # Events when "Elephant Location Predictor" is selected
     if (input$Maps == "Elephant Location Predictor") {
       # Run the time and temp based model to create an elephant prediction raster
-      timetemp_elephant_loc <- create_elephant_raster(
+      timetemp_elephant_loc <- createPredictionRaster(
       model = final_model,
       covariate_df = covariate_df,
       temp = input$temp,
