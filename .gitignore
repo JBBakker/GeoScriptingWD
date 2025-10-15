@@ -5,3 +5,4 @@ data/
 software
 
 models/*.rds
+*.tif
