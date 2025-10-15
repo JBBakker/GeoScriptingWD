@@ -1,16 +1,8 @@
+# Load in config stuff
 source("config.R")
 
-# Get data for covariates
-settlement_data <- retrieveSettlementData(accommodation_path, lodges_path)
-roads_data <- st_read(roads_path)
-elevation_rast <- rast(elevation_path)
-
-# Get extent vector
-extent_vector <- st_read(ext_vector_path)
-
-# Create distance rasters for roads and settlements
-distance_to_roads_rast <- createDistanceRaster(roads_data, extent_vector)
-distance_to_settlements_rast <- createDistanceRaster(settlement_data, extent_vector)
+# Prepare data
+source("prepare_data.R")
 
 # Load trained model
 final_model <- readRDS("models/elephant_model_00.rds")
