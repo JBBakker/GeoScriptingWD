@@ -37,16 +37,6 @@ Logistic regression to predict elephant presence (1) or absence (0).
 
 Output: Pre-trained model saved as `final_model.rds` and used in the dashboard for interactive probability maps.  
 
-## Results
-- Summary of model performance (accuracy, p-values, etc.)
-- Example outputs: plots, raster maps
-- Screenshots of the interactive dashboard (optional)
-
-* Allows users to:
-  - View KDE heatmaps of elephant locations
-  - Adjust environmental conditions: temperature and time
-* Outputs a map showing either KDE or predicted probability of elephant presence
-
 ## How to run
 1. **Train the model**
     * Run `train_model.R` to prepare the data, train the logistic regression model, and save the trained model as an .rds file (`final_model.rds`).
@@ -80,7 +70,15 @@ Output: Pre-trained model saved as `final_model.rds` and used in the dashboard f
 **prepare_data.R**
 * Reads and runs functions to prepare data for training the model, as well as running the model. 
 
+## Acknowledgements
+
+We would like to thank Jasper Eikelboom for providing the elephant tracking data and project framework, as well as for his guidance and support throughout the process.
+
+
 ## References
 
-* The logistic regression model was repurposed from 
+* The logistic regression model implemented in this dashboard was originally developed by group member Alisa Janssen for her bachelor's thesis at the University of Amsterdam.
+* Chatgpt was used to help debug and write code in this project.
+* Source: [RDocumentation.org](https://www.rdocumentation.org/)
+    - Main source for function references.
 
