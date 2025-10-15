@@ -5,7 +5,7 @@ source("config.R")
 source("prepare_data.R")
 
 # Load trained model
-final_model <- readRDS("models/elephant_model_02.rds")
+final_model <- readRDS("models/elephant_model_00.rds")
 
 # Run dashboard
 runApp()

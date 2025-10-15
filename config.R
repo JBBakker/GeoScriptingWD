@@ -1,5 +1,5 @@
 # Define package names
-packages <- c("sf", "dplyr", "spatialEco", "terra", "epitools", "lubridate", "shiny", "leaflet", "shinyTime","car", "caret", "pROC")
+packages <- c("sf", "dplyr", "spatialEco", "terra", "epitools", "lubridate", "shiny", "leaflet", "shinyTime","car", "caret", "pROC", "bslib")
 
 # Install packages that are not yet installed
 installed_packages <- packages %in% rownames(installed.packages())
