@@ -1,7 +1,9 @@
-accom_path <- "data/GIS/staff_accommodation_UTM35S.shp"
-lodges_path <- "data/GIS/Sites_UTM35S_lodges.shp"
-
 retrieveSettlementData <- function(accom_path, lodges_path) {
+  #' Retrieve and combine settlement dataframes
+  #'
+  #'Input: Two paths for settlement shapefiles, such as accommodation and lodges
+  #'Output: One sf dataframe of both combined geometries in the correct crs
+
   accom_sf <- st_read(accom_path)
   lodges_sf <- st_read(lodges_path)
   
