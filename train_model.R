@@ -6,7 +6,7 @@ source("prepare_data.R")
 # --- Global variables ---
 
 # Output path
-model_output_path <- "models/elephant_model_02.rds"
+model_output_path <- "models/elephant_model_00.rds"
 
 # Amount of random points to create. 
 # Used to give model data on where the elephants are not present.
