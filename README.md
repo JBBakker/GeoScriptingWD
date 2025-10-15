@@ -4,10 +4,10 @@
 This project aims to model elephant presence based on environmental covariates, visualizing the results in an interactive dashboard. 
 
 **Specifically, we aim to answer these questions:**
-* Where do elephants go most frequently go to throughout the years 2018-2020 in the Welgevonden Game Reserve?
+* Where is elephant presence most frequent throughout the years 2018-2020 in the Welgevonden Game Reserve?
+    - Can kernel density estimates (KDE) of elephant locations identify hotspots of elephant activity?
 * Using a logistic regression model, how accurately can we predict the event of an elephant being at a location given a specific time and temperature?
 * Which environmental factors are most strongly correlated with elephant presence in the study area?
-* Can kernel density estimates (KDE) of elephant locations accurately identify hotspots of elephant activity?
 
 Although this project uses elephant data from the Welgevonden Game Reserve, users can easily adapt the code for their own reserve by changing the data inputs and environmental variables.
 
@@ -31,7 +31,7 @@ This data includes elephant tracking data, elephant metadata, weather data, and 
 
 ### Logistic Regression Model
 
-Logistic regression to predict elephant presence (1) or absence (0).  
+Logistic regression to predict the probability of elephant presence.  
 - Uses environmental covariates (e.g., distance to roads, settlements, elevation, temperature, time).  
 - Evaluated with confusion matrix, ROC curve, and AUC; multicollinearity checked with VIF.  
 
@@ -55,8 +55,14 @@ Output: Pre-trained model saved as `final_model.rds` and used in the dashboard f
 **train_model.R:** 
 * Trains the model based on the data given in config.R, and saves the final model (`models/final_model.rds`).
 
-**ElephantFunctions:** 
+**ElephantFunctions:**
 * Contains all the functions to process the data, train the model, and run the model from the dashboard.
+* Subdirectories:
+    - 00_RetrieveData
+    - 01_DataProcessing
+    - 02_ModelTraining
+    - 03_ModelUsage
+    - 04_Helpers
 
 **server.R:**
 * Contains code to run the dashboard.
@@ -69,6 +75,9 @@ Output: Pre-trained model saved as `final_model.rds` and used in the dashboard f
 
 **prepare_data.R**
 * Reads and runs functions to prepare data for training the model, as well as running the model. 
+
+**models**
+* Folder that contains saved final model after training the model.
 
 ## Acknowledgements
 
