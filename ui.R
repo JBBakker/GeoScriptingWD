@@ -23,6 +23,7 @@ ui <- fluidPage(
     
     mainPanel(
       plotOutput("kde_plot"),
+      textOutput("status")
     )
   )
 )
