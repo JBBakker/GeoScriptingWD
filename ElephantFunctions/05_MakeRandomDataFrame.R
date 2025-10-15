@@ -1,5 +1,26 @@
+
 make_random_data_frame <- function(size, path_shapefile, timestamp_start, timestamp_end) {
-  
+  # Description:
+  #   Generate random point locations sampled within a provided polygon shapefile.
+  #
+  # Inputs:
+  #  - size: integer; number of random points to generate.
+  #  - path_shapefile: character; path to a polygon shapefile used for sampling.
+  #  - timestamp_start: POSIXct or string; start of the timestamp range (coerced to POSIXct, UTC).
+  #  - timestamp_end: POSIXct or string; end of the timestamp range (coerced to POSIXct, UTC).
+  #
+  # Outputs:
+  #  - An sf object (POINT geometry) with CRS EPSG:32735. Contains columns X, Y,
+  #    TimeStamp (POSIXct) and additional cyclical time columns added by
+  #    createCyclicalTime, plus the geometry column.
+  #
+  # Example usage:
+  #  size <- 100
+  #  shp_path <- "data/park_boundary.shp"
+  #  ts_start <- "2020-01-01 00:00:00"
+  #  ts_end   <- "2020-01-07 23:59:59"
+  #  points_sf <- make_random_data_frame(size, shp_path, ts_start, ts_end)
+
   # Convert timestamps to POSIXct if they aren't already
   timestamp_start <- as.POSIXct(timestamp_start, tz = "UTC")
   timestamp_end <- as.POSIXct(timestamp_end, tz = "UTC")
@@ -21,7 +42,7 @@ make_random_data_frame <- function(size, path_shapefile, timestamp_start, timest
   # Add cyclical time columns to dataframe
   df <- createCyclicalTime(df, "TimeStamp")
   
-  # Read shapefile quietly
+  # Read shapefile
   shp <- st_read(path_shapefile, quiet = TRUE)
   
   # Convert df to sf object with same CRS as shapefile

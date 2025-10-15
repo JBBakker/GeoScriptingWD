@@ -7,6 +7,7 @@ create_elephant_raster <- function(model, covariate_df, temp = NULL, time = NULL
   # 2. Keep only columns that match model predictors (excluding temperature/time)
   # Select covariates used in the model, excluding temperature and time
   raster_covariates <- setdiff(selected_vars, c("Time", "Temperature"))
+
   # Keep only those columns from the dataframe
   raster_df <- covariate_df[, intersect(names(covariate_df), raster_covariates), drop = FALSE]
 
@@ -20,7 +21,7 @@ create_elephant_raster <- function(model, covariate_df, temp = NULL, time = NULL
   # Remove time column after adding cyclical time
   raster_df <- subset(raster_df, select = -c(Time))
   
-  # 5. Predict probabilities for each raster cell
+  # 4. Predict probabilities for each raster cell
   # Compute probability for each raster cell based on the regression model and values in the raster
   raster_df$prob <- predict(model, newdata = raster_df, type = "response")
   
@@ -36,4 +37,3 @@ create_elephant_raster <- function(model, covariate_df, temp = NULL, time = NULL
   
   return(prob_raster)
 }
-

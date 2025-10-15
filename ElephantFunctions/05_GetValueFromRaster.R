@@ -1,5 +1,3 @@
-library(terra)
-
 extractDistanceValues <- function(distance_raster, points, column_name="raster_value") {
   # Uses a distance raster and points to add the value from the raster to the point as a new field/column.
   # Inputs: 
@@ -49,7 +47,3 @@ extractDistanceValues <- function(distance_raster, points, column_name="raster_v
   
   return(result)
 }
-
-# distance_raster <- rast("data/interim/points_of_interest_dist_raster_01.tif")
-# new_table <- extractDistanceValues(dist_raster, elephantTempData, column_name = "dist_to_poi")
-# st_write(new_table, "data/interim/elephants_with_dist_01.shp")

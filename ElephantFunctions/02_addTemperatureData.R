@@ -1,10 +1,24 @@
 addTemperatureData <- function(in_data, datetime_col, temp_data, max_time_diff) {
+  # Attach nearest Heat_Index values from a time series (temp_data) to an sf dataframe
+  # (in_data) based on timestamps. For each row in in_data the nearest temp_data row
+  # (before or after) is selected if within max_time_diff minutes; otherwise NA is used.
+  #
   # Inputs:
-  # - in_data -> sf dataframe with column datetime_col (as POSIXct)
-  # - datetime_col -> name of the timestamp column
-  # - temp_data -> dataframe with columns Time (POSIXct) and Heat_Index (numeric)
-  # - max_time_diff -> maximum allowed difference in minutes between timestamps
-  
+  #  - in_data: sf/data.frame; input data with a datetime column (POSIXct).
+  #  - datetime_col: character; name of the timestamp column in in_data.
+  #  - temp_data: data.frame; must contain 'Time' (POSIXct) and 'Heat_Index' (numeric).
+  #  - max_time_diff: numeric; maximum allowed time difference in minutes to accept a match.
+  #
+  # Outputs:
+  #  - An sf/data.frame: same rows as in_data with an added numeric column 'Heat_Index'.
+  #
+  # Example usage:
+  #  library(sf)
+  #  in_data <- data.frame(id = 1:2, ts = as.POSIXct(c("2025-10-15 10:05", "2025-10-15 11:20"), tz="UTC"))
+  #  temp_data <- data.frame(Time = as.POSIXct(c("2025-10-15 10:00","2025-10-15 11:00"), tz="UTC"),
+  #                          Heat_Index = c(30.5, 32.1))
+  #  result <- addTemperatureData(in_data, "ts", temp_data, max_time_diff = 30)
+
   # Check columns
   if (!(datetime_col %in% names(in_data))) {
     stop(paste("Column", datetime_col, "not found in in_data"))

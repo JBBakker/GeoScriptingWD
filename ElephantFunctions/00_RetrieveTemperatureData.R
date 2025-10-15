@@ -1,30 +1,26 @@
 retrieveTemperatureData <- function(data_path = "data/weather/Biomonitoring Camp/") {
-  #' Retrieve and Process Temperature Data
-  #'
-  #' Reads all CSV temperature files in the specified weather data folder,
-  #' combines them into a single dataset of timestamped heat index values,
-  #' computes daily average heat index values between 07:00 and 19:00, and
-  #' classifies each day into quartiles based on the distribution of daily averages.
-  #'
-  #' @return A list with two data frames:
-  #' \describe{
-  #'   \item{heat_index_data}{Data frame with columns `Time`, `Heat_Index`}
-  #'   \item{daily_data}{Data frame with columns `Date`, `Avg_Heat_Index`, `Quartile`}
-  #' }
-  #' The quartile thresholds (`IQR1`, `IQR2`, `IQR3`) are stored as an
-  #' attribute named `"IQRs"` in `daily_data`.
-  #'
-  #' @examples
-  #' \dontrun{
-  #'   data <- retrieveTemperatureData()
-  #'   head(data$heat_index_data)
-  #'   head(data$daily_data)
-  #'   attr(data$daily_data, "IQRs")
-  #' }
-  #'
-  #' @import dplyr
-  #' @export
-  
+  # Description: 
+  #   Reads all CSV temperature files in the specified weather data folder,
+  #   combines them into a single dataset of timestamped heat index values,
+  #   computes daily average heat index values between 07:00 and 19:00, and
+  #   classifies each day into quartiles based on the distribution of daily averages.
+  #
+  # Inputs:
+  #  - data_path: character; path to the folder containing the temperature csv's.
+  #
+  # Outputs:
+  #  - A list with two data frames:
+  #    - heat_index_data: Data frame with columns `Time`, `Heat_Index`
+  #    - daily_data: Data frame with columns `Date`, `Avg_Heat_Index`, `Quartile`
+  # 
+  # The quartile thresholds (`IQR1`, `IQR2`, `IQR3`) are stored as an
+  # attribute named `"Quartile"` in `daily_data`.
+  #
+  # Example usage:
+  #  temperature_data_list <- retrieveTemperatureData("data/temperature_data")
+  #  temperature_data <- temperature_data_list$heat_index_data
+  #  daily_temp_data <- temperature_data_list$daily_data
+
   # Get all CSV files
   files <- list.files(path = data_path, pattern = "\\.csv$", full.names = TRUE)
   
@@ -42,7 +38,8 @@ retrieveTemperatureData <- function(data_path = "data/weather/Biomonitoring Camp
     })
     if (is.null(df)) next
     
-    # Detect date format
+    # Detect date format. 
+    # Needed because some files use first format and others use second format.
     if (grepl("/", df$Time[1])) {
       df$Time <- as.POSIXct(df$Time, format = "%m/%d/%Y %H:%M", tz = "UTC")
     } else {
@@ -58,9 +55,12 @@ retrieveTemperatureData <- function(data_path = "data/weather/Biomonitoring Camp
   }
   
   # ---- Create daily averages and quartile classification ----
+
+  # Get temperatures between 07 and 19 (daytime)
   heat_between_07_19 <- heat_index_combined %>%
     filter(format(Time, "%H") >= "07", format(Time, "%H") < "19")
   
+  # Get averages per day
   daily_heat_index_combined <- heat_between_07_19 %>%
     mutate(Date = as.Date(Time)) %>%
     group_by(Date) %>%
