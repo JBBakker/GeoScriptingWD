@@ -17,7 +17,8 @@ ui <- fluidPage(
         sliderInput(inputId = "temp", label = "enter temperature in C:", min = 10, max = 30, value = 10),
         timeInput(inputId = "time", label = "Enter time of day:", value = strptime("10:00", "%H:%M"), seconds = FALSE)
       ),
-      actionButton("run", "Run")
+      actionButton("run", "Run"),
+      downloadButton("exp", "Export")
     ),
     
     mainPanel(
