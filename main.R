@@ -35,7 +35,7 @@ elevation_path <- "data/GIS/WGR_2m_DEM_3m_cell_Feb16.tif"
 ext_vector_path <- "data/GIS/WGR_Boundary_New_Apr15.shp"
 
 # Global variables
-random_points_count <- 200000
+random_points_count <- 2000000
 
 # Get and preprocess all data
 elephant_data <- retrieveElephantsData(elephant_points_path, elephant_attributes_path)
