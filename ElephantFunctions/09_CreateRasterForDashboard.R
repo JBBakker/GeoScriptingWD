@@ -1,4 +1,4 @@
-create_elephant_raster <- function(model, covariate_df, temp = NULL, time = NULL, res = NULL, output_path) {
+create_elephant_raster <- function(model, covariate_df, temp = NULL, time = NULL, output_path) {
   
   # 1. Get the predictor names used in the model (exclude intercept)
   # Stores the names of the variables used in the model, excluding the intercept

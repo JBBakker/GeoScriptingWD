@@ -1,44 +1,48 @@
 server <- function(input, output) {
-  timetemp_elephant_loc <- reactiveVal(NULL)
+
+  current_raster <- reactiveVal(NULL)
   
-  # Event: User clicked run button
+  # Event after user clicks "Run" button
   observeEvent(input$run, {
-    
-    # Using the model
-    if (input$Maps == "Location Predictor") {
-      timetemp_reactive <- reactiveVal(NULL)
+
+    # Events when "Elephant Location Predictor" is selected
+    if (input$Maps == "Elephant Location Predictor") {
+      # Run the time and temp based model to create an elephant prediction raster
       timetemp_elephant_loc <- create_elephant_raster(
-        model = final_model,
-        covariate_df = covariate_df,   # dataframe with x, y, and covariate columns (excluding sliders)
-        temp = input$temp,
-        time = input$time,
-        output_path = "elephant_heatmap_dashboard.tif"
-        )
-  
-      timetemp_reactive(timetemp_elephant_loc)  # Save timetemp_elephant_loc to reactiveVal
-      
+      model = final_model,
+      covariate_df = covariate_df,
+      temp = input$temp,
+      time = input$time,
+      output_path = "elephant_heatmap_dashboard.tif")
+      # Save timetemp_elephant_loc to reactiveVal
+      current_raster(timetemp_elephant_loc)
+      # Plot the raster in the main panel
       output$kde_plot <- renderPlot({
-        plot(timetemp_reactive(), main = paste("Resolution:", input$resolution))
+      plot(current_raster(), main = paste("Probability Distribution of Elephant Presence:", input$temp, "C at", format(input$time, "%H:%M")))
       })
     }
-    
-    # Elephant map
-    if (input$Maps == "Elephant map") {
-      kde_reactive <- reactiveVal(NULL)
+
+    # Events when "General Elephant Presence" is selected
+    if (input$Maps == "General Elephant Presence") {
+      # Retrieve elephant data and create KDE raster based on selected resolution
       df <- retrieveElephantsData(elephant_points_path, elephant_attributes_path)
       kde <- createHeatMap(df, input$resolution)
-      kde_reactive(kde)  # Save kde to reactiveVal
+      # Save kde to reactiveVal
+      current_raster(kde)
+      # Plot the raster in the main panel
       output$kde_plot <- renderPlot({
-        plot(kde_reactive(), main = paste("Resolution:", input$resolution))
+        plot(current_raster(), main = paste("Resolution:", input$resolution))
       })
     }
   })
   
   output$exp <- downloadHandler(
+    # Download the currently displayed raster
     filename = function() {
-      paste0("exported_map_", ".tif")
+      paste0("exported_map", ".tif")
     },
     content = function(file) {
-      req(kde_reactive())  # ensure kde exists
-      terra::writeRaster(kde_reactive(), file, filetype = "GTiff", overwrite = TRUE)
-  })}
+      terra::writeRaster(current_raster(), file, filetype = "GTiff", overwrite = TRUE)
+    }
+  )
+}
