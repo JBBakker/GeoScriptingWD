@@ -1,15 +1,3 @@
-# Install and load required packages if not already installed
-packages <- c("dplyr", "terra")
-for (pkg in packages) {
-  if (!require(pkg, character.only = TRUE)) {
-    message(paste("Installing missing package:", pkg))
-    install.packages(pkg, dependencies = TRUE)
-    library(pkg, character.only = TRUE)
-  } else {
-    message(paste("Package already installed:", pkg))
-  }
-}   
-
 create_elephant_raster <- function(model, covariate_df, temp = NULL, time = NULL, res = NULL, output_path) {
   
   # 1. Get the predictor names used in the model (exclude intercept)
@@ -24,23 +12,25 @@ create_elephant_raster <- function(model, covariate_df, temp = NULL, time = NULL
 
   # 3. Add temperature and time columns 
   # Ensure that when slider value of temperature and time in dashboard can be adjusted
-  if("Temperature" %in% selected_vars) raster_df$Temperature <- temp
-  if("Time" %in% selected_vars) raster_df$Time <- time
-
-  # 4. Ensure that raster resolution can be changed by sliders in dashboard
-  # If res is NULL, keep original resolution; otherwise, aggregate to new resolution
-  if(!is.null(res)) {
-    raster_stack <- aggregate(raster_stack, fact = res, fun = mean)
-  }
+  raster_df$Heat_Index <- temp
+  
+  # Add time in cyclical way: Hour_cos and Hour_sin
+  raster_df$Time <- time
+  raster_df <- createCyclicalTime(raster_df, "Time")
+  # Remove time column after adding cyclical time
+  raster_df <- raster_df %>% select(-Time)
 
   # 5. Predict probabilities for each raster cell
   # Compute probability for each raster cell based on the regression model and values in the raster
   raster_df$prob <- predict(model, newdata = raster_df, type = "response")
   
-  # 6. Convert prediction to raster
-  # Creates a spatial raster with probability values for each cell
-  prob_raster <- rast(raster_df[, c("x", "y", "prob")], type = "xyz")
+  # 5. Attach x and y from original covariate_df
+  raster_df$x <- covariate_df$x
+  raster_df$y <- covariate_df$y
   
+  # 6. Convert prediction to raster
+  prob_raster <- rast(raster_df[, c("x", "y", "prob")], type = "xyz", crs = "EPSG:32735")
+
   # 7. Save as GeoTIFF, so that it can be loaded into dashboard
   writeRaster(prob_raster, filename = output_path, overwrite = TRUE)
   
