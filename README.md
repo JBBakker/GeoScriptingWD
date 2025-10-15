@@ -42,7 +42,6 @@ Output: Pre-trained model saved as `final_model.rds` and used in the dashboard f
 - Example outputs: plots, raster maps
 - Screenshots of the interactive dashboard (optional)
 
-## Dashboard
 * Allows users to:
   - View KDE heatmaps of elephant locations
   - Adjust environmental conditions: temperature and time
@@ -80,4 +79,8 @@ Output: Pre-trained model saved as `final_model.rds` and used in the dashboard f
 
 **prepare_data.R**
 * Reads and runs functions to prepare data for training the model, as well as running the model. 
+
+## References
+
+* The logistic regression model was repurposed from 
 
