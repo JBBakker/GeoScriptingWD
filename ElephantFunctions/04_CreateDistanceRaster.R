@@ -1,18 +1,25 @@
-library(terra)
-library (sf)
-
 createDistanceRaster <- function(in_vector, ext_vector, resolution = 100, output_path = NULL) {
-  # Creates a distance raster (dist to closest feat. in in_vector). 
-  # Both vectors are expected to be sf or SpatVector.
-  # Extend is determined by bounding box of ext_vector.
-  # Resolution is determined by resolution (in meters)
-  # https://www.rdocumentation.org/packages/terra/versions/0.2-9/topics/distance
-  
-  # Example usage:
-  #   in_vector <- st_read("data/GIS/WGR_Roads_OCT2019.shp")
-  #   ext_vector <- st_read("data/GIS/WGR_Boundary_New_Apr15.shp")
-  #   rast <- createDistanceRaster(in_vector, ext_vector, resolution=100,  output_path="data/interim/roads_dist_raster_00.tif")
-  
+# Description:
+#   Create a raster of Euclidean distance (in meters) to the nearest feature
+#   in `in_vector`. The raster extent is taken from `ext_vector`. Both input
+#   vectors are reprojected to EPSG:32735 (UTM zone 35S) before raster creation.
+#   https://www.rdocumentation.org/packages/terra/versions/0.2-9/topics/distance
+#
+# Inputs:
+#  - in_vector: sf or SpatVector; features for which distances are computed.
+#  - ext_vector: sf or SpatVector; used to determine the raster extent.
+#  - resolution: numeric; raster cell size in meters (default 100).
+#  - output_path: character or NULL; file path to save the distance raster (optional).
+#
+# Outputs:
+#  - A SpatRaster (terra) containing Euclidean distances in meters. CRS is EPSG:32735.
+#  - If output_path is provided, the raster is also written to disk (GeoTIFF).
+#
+# Example usage:
+#  in_vec <- st_read("data/GIS/roads.shp")
+#  ext_vec <- st_read("data/GIS/boundary.shp")
+#  dist_r <- createDistanceRaster(in_vec, ext_vec, resolution = 100, output_path = "data/interim/roads_dist.tif")
+
   # Ensure the input is a SpatVector
   if (!inherits(in_vector, "SpatVector")) {
     in_vector <- vect(in_vector)
@@ -38,5 +45,3 @@ createDistanceRaster <- function(in_vector, ext_vector, resolution = 100, output
 
   return(distance_raster)
 }
-
-

@@ -1,8 +1,9 @@
 retrieveWaterData <- function(water_path){
-  #' Retrieve and process water data
-  #' 
-  #' Input: Water shapefile path
-  #' Output: sf dataframe with only the geometry column and in the correct coordinate system
+  # Retrieve and process water data
+  # 
+  # Input: Water shapefile path
+  # Output: sf dataframe with only the geometry column and in the correct coordinate system
+  #
 
   water_data <- st_read(water_path)
   

@@ -14,6 +14,11 @@ model_output_path <- "models/elephant_model_00.rds"
 # 600000 becomes about the same amount of points as elephant_points
 random_points_count <- 600000
 
+# Create models folder if not exist
+if (!dir.exists("models")){
+  dir.create("models")
+}
+
 # --- Get and preprocess data ---
 
 elephant_data <- retrieveElephantsData(elephant_points_path, elephant_attributes_path)
